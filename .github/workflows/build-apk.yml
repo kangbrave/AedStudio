@@ -58,8 +58,35 @@ jobs:
 
       - name: Inject Native Android MediaStore Saver Plugin
         run: |
-          cat << 'EOF' > android/app/src/main/java/com/aedstudio/app/AedSaverPlugin.java
-          package com.aedstudio.app;
+          node - << 'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          function findMainActivity(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                const found = findMainActivity(full);
+                if (found) return found;
+              } else if (entry.name === 'MainActivity.java') {
+                return full;
+              }
+            }
+            return null;
+          }
+
+          const javaRoot = 'android/app/src/main/java';
+          const mainActivityPath = findMainActivity(javaRoot);
+          if (!mainActivityPath) {
+            throw new Error('MainActivity.java tidak ditemukan di ' + javaRoot);
+          }
+
+          const existingMain = fs.readFileSync(mainActivityPath, 'utf8');
+          const pkgMatch = existingMain.match(/^\s*package\s+([a-zA-Z0-9_.]+)\s*;/m);
+          const pkgName = pkgMatch ? pkgMatch[1] : 'com.aedstudio.creative';
+          const targetDir = path.dirname(mainActivityPath);
+
+          const pluginCode = `package ${pkgName};
 
           import android.content.ContentResolver;
           import android.content.ContentValues;
@@ -127,7 +154,7 @@ jobs:
                       return;
                   }
 
-                  String cleaned = filename.replaceAll("[\\\\/:*?\"<>|\\x00-\\x1F]", "_").trim();
+                  String cleaned = filename.replaceAll("[\\\\\\\\/:*?\\"<>|\\\\x00-\\\\x1F]", "_").trim();
                   final String safeName = cleaned.isEmpty() ? ("aed_studio_" + System.currentTimeMillis()) : cleaned;
                   final String mimeType = resolveMimeType(safeName, mimeInput);
 
@@ -294,10 +321,9 @@ jobs:
                   }
               }
           }
-          EOF
+          `.replace(/^          /gm, '');
 
-          cat << 'EOF' > android/app/src/main/java/com/aedstudio/app/MainActivity.java
-          package com.aedstudio.app;
+          const mainCode = `package ${pkgName};
 
           import android.os.Bundle;
           import com.getcapacitor.BridgeActivity;
@@ -309,6 +335,11 @@ jobs:
                   super.onCreate(savedInstanceState);
               }
           }
+          `.replace(/^          /gm, '');
+
+          fs.writeFileSync(path.join(targetDir, 'AedSaverPlugin.java'), pluginCode, 'utf8');
+          fs.writeFileSync(mainActivityPath, mainCode, 'utf8');
+          console.log('Injected AedSaverPlugin into', targetDir, 'package', pkgName);
           EOF
 
       - name: Configure Android permissions (Media, Camera, GPS)
