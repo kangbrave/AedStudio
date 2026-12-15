@@ -32,7 +32,7 @@ npm run build:pages
 ## 3. Build File Android APK (`.apk`)
 
 ### Cara Otomatis via GitHub Actions (Tanpa Install Android Studio)
-File workflow sudah tersedia di `.github/workflows/build-apk.yml` serta konfigurasi Capacitor di `capacitor.config.ts`:
+File workflow sudah tersedia di `.github/workflows/build-apk.yml` serta konfigurasi Capacitor di `capacitor.config.json`:
 1. Buka tab **Actions** pada repositori GitHub Anda.
 2. Pilih workflow **Build Android APK (Aed Studio)** lalu klik **Run workflow**.
 3. Tunggu proses kompilasi Gradle selesai (~3–5 menit).
