@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="aed-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1328" />
+      <stop offset="100%" stop-color="#020612" />
+    </linearGradient>
+    <linearGradient id="aed-apex" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="aed-wave" x1="18" y1="36" x2="46" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Minimalist Obsidian Studio Tile -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#aed-bg)" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.5" />
+
+  <!-- Clean Geometric 'A' Frame -->
+  <path
+    d="M32 15L17.5 48H24.2L32 29.2L39.8 48H46.5L32 15Z"
+    fill="url(#aed-apex)"
+  />
+
+  <!-- Minimalist Studio Wave / Play Crossbar -->
+  <rect x="23" y="37.5" width="18" height="4" rx="2" fill="url(#aed-wave)" />
+</svg>

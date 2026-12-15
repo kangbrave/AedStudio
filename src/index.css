@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-app: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-subtle: #e2e8f0;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-app: #030712;
+    --bg-surface: #080f1e;
+    --bg-subtle: #0d1629;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Lightweight Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Seamless Light-Mode Adaptation for Tool Workspaces */
+html:not(.dark) .workspace-shell [class*="bg-[#0f172a]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-[#060c1d]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-[#040816]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-[#081126]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-[#111c33]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-slate-900"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-slate-950"]:not(button):not(a) {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .workspace-shell [class*="bg-[#01040d]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-[#0b1120]"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-white/5"]:not(button):not(a),
+html:not(.dark) .workspace-shell [class*="bg-white/10"]:not(button):not(a) {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Keep studio preview canvas/video containers dark for accurate media contrast */
+html:not(.dark) .workspace-shell canvas {
+  border-radius: 0.5rem;
+}
+
+html:not(.dark) .workspace-shell [class*="border-white/"]:not(button):not(a) {
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .workspace-shell .text-white:not(button):not(a),
+html:not(.dark) .workspace-shell h3.text-white,
+html:not(.dark) .workspace-shell h4.text-white,
+html:not(.dark) .workspace-shell :not(button):not(a) > span.text-white,
+html:not(.dark) .workspace-shell p.text-white,
+html:not(.dark) .workspace-shell label.text-white {
+  color: #0f172a !important;
+}
+
+/* Preserve white text inside solid primary/accent action buttons & links */
+html:not(.dark) .workspace-shell button[class*="bg-slate-9"] *,
+html:not(.dark) .workspace-shell button[class*="bg-slate-9"],
+html:not(.dark) .workspace-shell button[class*="bg-indigo-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-indigo-6"],
+html:not(.dark) .workspace-shell button[class*="bg-sky-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-sky-6"],
+html:not(.dark) .workspace-shell button[class*="bg-emerald-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-emerald-6"],
+html:not(.dark) .workspace-shell button[class*="bg-rose-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-rose-6"],
+html:not(.dark) .workspace-shell button[class*="bg-purple-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-purple-6"],
+html:not(.dark) .workspace-shell button[class*="bg-violet-6"] *,
+html:not(.dark) .workspace-shell button[class*="bg-violet-6"],
+html:not(.dark) .workspace-shell a[class*="bg-slate-9"] *,
+html:not(.dark) .workspace-shell a[class*="bg-slate-9"],
+html:not(.dark) .workspace-shell a[class*="bg-sky-6"] *,
+html:not(.dark) .workspace-shell a[class*="bg-sky-6"],
+html:not(.dark) .workspace-shell a[class*="bg-emerald-6"] *,
+html:not(.dark) .workspace-shell a[class*="bg-emerald-6"],
+html:not(.dark) .workspace-shell a[class*="bg-indigo-6"] *,
+html:not(.dark) .workspace-shell a[class*="bg-indigo-6"] {
+  color: #ffffff !important;
+}
+
+html:not(.dark) .workspace-shell .text-slate-200,
+html:not(.dark) .workspace-shell .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .workspace-shell .text-slate-400,
+html:not(.dark) .workspace-shell .text-slate-500 {
+  color: #64748b !important;
+}
+
+html:not(.dark) .workspace-shell .text-sky-300,
+html:not(.dark) .workspace-shell .text-sky-400,
+html:not(.dark) .workspace-shell .text-cyan-200,
+html:not(.dark) .workspace-shell .text-cyan-300,
+html:not(.dark) .workspace-shell .text-cyan-400 {
+  color: #0284c7 !important;
+}
+
+html:not(.dark) .workspace-shell .text-indigo-300,
+html:not(.dark) .workspace-shell .text-indigo-400 {
+  color: #4f46e5 !important;
+}
+
+html:not(.dark) .workspace-shell .text-emerald-300,
+html:not(.dark) .workspace-shell .text-emerald-400 {
+  color: #059669 !important;
+}
+
+html:not(.dark) .workspace-shell input[type="text"],
+html:not(.dark) .workspace-shell input[type="number"],
+html:not(.dark) .workspace-shell textarea,
+html:not(.dark) .workspace-shell select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Defer layout & paint cost of off-screen tool cards */
+.tool-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 58px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Aed Studio",
+  "description": "Studio konversi dan manipulasi media modern bertenaga AI untuk Video, Audio, Gambar, dan PDF terlengkap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
