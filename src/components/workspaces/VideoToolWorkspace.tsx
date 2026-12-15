@@ -59,7 +59,7 @@ export const VideoToolWorkspace: React.FC<VideoWorkspaceProps> = ({ tool, file, 
     (presets.snapshotFormat as 'png' | 'jpeg') || 'png'
   );
   const [watermarkText, setWatermarkText] = useState<string>(
-    typeof presets.watermarkText === 'string' ? presets.watermarkText : 'AED STUDIO | AEDKACRUT'
+    typeof presets.watermarkText === 'string' ? presets.watermarkText : 'AED STUDIO CREATIVE'
   );
   const [watermarkPos, setWatermarkPos] = useState<'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center'>(
     (presets.watermarkPos as 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center') || 'bottom-right'
@@ -668,7 +668,7 @@ export const VideoToolWorkspace: React.FC<VideoWorkspaceProps> = ({ tool, file, 
                   value={watermarkText}
                   onChange={(e) => setWatermarkText(e.target.value)}
                   className="w-full px-3 py-2 bg-[#111827] border border-white/10 rounded-lg text-sm text-white"
-                  placeholder="AED STUDIO | AEDKACRUT"
+                  placeholder="AED STUDIO CREATIVE"
                 />
               </div>
 

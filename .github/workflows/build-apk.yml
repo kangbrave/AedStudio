@@ -49,7 +49,7 @@ jobs:
 
       - name: Initialize Capacitor Android project
         run: |
-          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/filesystem@6 @capacitor/share@6
           if [ ! -d "android" ]; then
             npx cap add android
           fi
@@ -78,8 +78,74 @@ jobs:
             .join('\n');
           if (lines) {
             xml = xml.replace('<application', `${lines}\n    <application`);
-            fs.writeFileSync(manifestPath, xml, 'utf8');
           }
+          if (!xml.includes('android:requestLegacyExternalStorage')) {
+            xml = xml.replace('<application', '<application\n        android:requestLegacyExternalStorage="true"');
+          }
+          fs.writeFileSync(manifestPath, xml, 'utf8');
+          EOF
+
+      - name: Apply App Icon to Android Mipmaps
+        run: |
+          python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+          python3 - << 'EOF'
+          import os, glob
+          from PIL import Image, ImageDraw
+
+          res_dir = 'android/app/src/main/res'
+          std_src = Image.open('public/pwa-512x512.png').convert('RGBA')
+          mask_src = Image.open('public/pwa-maskable-512x512.png').convert('RGBA')
+
+          for pattern in ['drawable*/ic_launcher*']:
+              for f in glob.glob(os.path.join(res_dir, pattern)):
+                  os.remove(f)
+
+          densities = {
+              'mdpi': (48, 108),
+              'hdpi': (72, 162),
+              'xhdpi': (96, 216),
+              'xxhdpi': (144, 324),
+              'xxxhdpi': (192, 432),
+          }
+
+          for density, (icon_sz, fg_sz) in densities.items():
+              mdir = os.path.join(res_dir, f'mipmap-{density}')
+              os.makedirs(mdir, exist_ok=True)
+
+              std_resized = std_src.resize((icon_sz, icon_sz), Image.Resampling.LANCZOS)
+              std_resized.save(os.path.join(mdir, 'ic_launcher.png'), 'PNG')
+
+              hi_sz = icon_sz * 4
+              round_base = mask_src.resize((hi_sz, hi_sz), Image.Resampling.LANCZOS)
+              mask = Image.new('L', (hi_sz, hi_sz), 0)
+              draw = ImageDraw.Draw(mask)
+              draw.ellipse((0, 0, hi_sz - 1, hi_sz - 1), fill=255)
+              round_out = Image.new('RGBA', (hi_sz, hi_sz), (0, 0, 0, 0))
+              round_out.paste(round_base, (0, 0), mask)
+              round_out.resize((icon_sz, icon_sz), Image.Resampling.LANCZOS).save(
+                  os.path.join(mdir, 'ic_launcher_round.png'), 'PNG'
+              )
+
+              fg_resized = mask_src.resize((fg_sz, fg_sz), Image.Resampling.LANCZOS)
+              fg_resized.save(os.path.join(mdir, 'ic_launcher_foreground.png'), 'PNG')
+
+          values_dir = os.path.join(res_dir, 'values')
+          os.makedirs(values_dir, exist_ok=True)
+          with open(os.path.join(values_dir, 'ic_launcher_background.xml'), 'w') as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#040A18</color>\n</resources>\n')
+
+          anydpi_dir = os.path.join(res_dir, 'mipmap-anydpi-v26')
+          os.makedirs(anydpi_dir, exist_ok=True)
+          adaptive_xml = (
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+              '    <background android:drawable="@color/ic_launcher_background"/>\n'
+              '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+              '</adaptive-icon>\n'
+          )
+          for name in ('ic_launcher.xml', 'ic_launcher_round.xml'):
+              with open(os.path.join(anydpi_dir, name), 'w') as f:
+                  f.write(adaptive_xml)
           EOF
 
       - name: Build Debug APK via Gradle

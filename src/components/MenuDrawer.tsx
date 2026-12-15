@@ -17,6 +17,7 @@ interface MenuDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectTool: (tool: ToolItem) => void;
+  onGoHome?: () => void;
   initialCategory?: string | null;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
@@ -99,6 +100,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   isOpen,
   onClose,
   onSelectTool,
+  onGoHome,
   initialCategory = null,
   theme,
   onToggleTheme
@@ -174,11 +176,22 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
       >
         {/* Header Drawer */}
         <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-[#080f1e] flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              if (onGoHome) {
+                onGoHome();
+              } else {
+                onClose();
+              }
+            }}
+            className="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-90 transition-opacity"
+            title="Kembali ke Beranda"
+          >
             <BrandLogo size="sm" showWordmark={false} />
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
-                Menu Kategori & Alat
+                Menu Kategori &amp; Alat
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {selectedCategory && activeCategoryData
@@ -186,7 +199,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   : 'Pilih kategori untuk menampilkan perkakas'}
               </p>
             </div>
-          </div>
+          </button>
 
           <div className="flex items-center gap-1.5">
             <button

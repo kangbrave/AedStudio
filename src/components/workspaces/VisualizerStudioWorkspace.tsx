@@ -92,7 +92,7 @@ export const VisualizerStudioWorkspace: React.FC<VisualizerStudioWorkspaceProps>
   const [customColorEnabled, setCustomColorEnabled] = useState<boolean>(false);
   const [customPrimaryColor, setCustomPrimaryColor] = useState<string>('#38bdf8');
   const [titleText, setTitleText] = useState<string>(tool?.title || 'AED STUDIO VISUALIZER');
-  const [subtitleText, setSubtitleText] = useState<string>('AED STUDIO | AEDKACRUT');
+  const [subtitleText, setSubtitleText] = useState<string>('AED STUDIO CREATIVE');
 
   // 5. Video Export / Recording State
   const [exportDurationMode, setExportDurationMode] = useState<'15s' | '30s' | '60s' | 'full'>(
@@ -461,7 +461,7 @@ export const VisualizerStudioWorkspace: React.FC<VisualizerStudioWorkspaceProps>
     const demo = createDemoSynthBeatFile();
     handleSelectAudioFile(demo);
     setTitleText('CYBERPULSE 2026');
-    setSubtitleText('AED STUDIO | AEDKACRUT');
+    setSubtitleText('AED STUDIO CREATIVE');
   };
 
   const handleSelectStaticImage = (file: File) => {
@@ -1227,7 +1227,7 @@ export const VisualizerStudioWorkspace: React.FC<VisualizerStudioWorkspaceProps>
             type="text"
             value={subtitleText}
             onChange={(e) => setSubtitleText(e.target.value)}
-            placeholder="Watermark / Subjudul (AED STUDIO | AEDKACRUT)"
+            placeholder="Watermark / Subjudul (AED STUDIO CREATIVE)"
             className="px-3 py-2 rounded-lg bg-[#01040d] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
           />
         </div>

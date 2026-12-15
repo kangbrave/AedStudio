@@ -42,7 +42,7 @@ File workflow sudah tersedia di `.github/workflows/build-apk.yml` serta konfigur
 ```bash
 npm install --legacy-peer-deps
 npm run build:apk
-npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+npm install --no-save --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/filesystem@6 @capacitor/share@6
 npx cap add android
 npx cap sync android
 npx cap open android

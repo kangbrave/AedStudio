@@ -165,7 +165,7 @@ export async function createSampleFile(
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 20px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('AED STUDIO | AEDKACRUT · Sample MP4', width / 2, height - 48);
+        ctx.fillText('AED STUDIO CREATIVE · Sample MP4', width / 2, height - 48);
       }
     });
     URL.revokeObjectURL(mp4.url);
@@ -849,7 +849,7 @@ export function generateSocialCaptionAndHashtags(
     hashtagsTrending.join(' '),
     ``,
     `------------------------------------------------`,
-    `Dihasilkan oleh AED STUDIO | AEDKACRUT`
+    `Dihasilkan oleh AED STUDIO CREATIVE`
   ].join('\n');
 
   return {
@@ -959,7 +959,7 @@ export function summarizeDocumentText(
     ...keyPoints.map((pt, i) => `${i + 1}. ${pt}`),
     ``,
     `------------------------------------------------`,
-    `Dihasilkan oleh AED STUDIO | AEDKACRUT`
+    `Dihasilkan oleh AED STUDIO CREATIVE`
   ].join('\n');
 
   return {

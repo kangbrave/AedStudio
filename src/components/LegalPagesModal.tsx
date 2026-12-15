@@ -93,7 +93,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
                   Profil Platform
                 </p>
                 <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                  Tentang Aed Studio (AED STUDIO | AEDKACRUT)
+                  Tentang Aed Studio (AED STUDIO CREATIVE)
                 </h3>
               </header>
 
@@ -253,7 +253,7 @@ export const LegalPagesModal: React.FC<LegalPagesModalProps> = ({
                   3. Identitas Produk &amp; Atribusi Watermark
                 </h4>
                 <p>
-                  Sebagian produk visual dan dokumen yang dihasilkan melalui ruang kerja gratis Aed Studio menyertakan tanda pengenal standar <strong>AED STUDIO | AEDKACRUT</strong> sebagai penanda keaslian sistem pemrosesan studio kami.
+                  Sebagian produk visual dan dokumen yang dihasilkan melalui ruang kerja gratis Aed Studio menyertakan tanda pengenal standar <strong>AED STUDIO CREATIVE</strong> sebagai penanda keaslian sistem pemrosesan studio kami.
                 </p>
               </section>
 

@@ -1053,7 +1053,7 @@ export function renderVisualizerFrame(opts: RenderVisualizerOptions): void {
     ctx.restore();
   }
 
-  // Universal Brand Watermark ("AED STUDIO | AEDKACRUT")
+  // Universal Brand Watermark ("AED STUDIO CREATIVE")
   stampCanvasWatermark(ctx, w, h, { position: 'bottom-right', offsetBottom: 6 });
 
   ctx.restore();

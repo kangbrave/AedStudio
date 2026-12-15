@@ -1,6 +1,6 @@
 import type { PDFDocument } from 'pdf-lib';
 
-export const BRAND_WATERMARK_TEXT = 'AED STUDIO | AEDKACRUT';
+export const BRAND_WATERMARK_TEXT = 'AED STUDIO CREATIVE';
 
 export const BRAND_TEXT_FOOTER = `\n\n--------------------------------------------------\nDibuat dengan ${BRAND_WATERMARK_TEXT}\n`;
 
@@ -12,7 +12,7 @@ export interface CanvasWatermarkOptions {
 }
 
 /**
- * Stamps a crisp, lightweight "AED STUDIO | AEDKACRUT" watermark
+ * Stamps a crisp, lightweight "AED STUDIO CREATIVE" watermark
  * onto any 2D Canvas (Images, Videos, GIFs, MP3-to-MP4, Visualizers).
  */
 export function stampCanvasWatermark(
@@ -86,7 +86,7 @@ export function stampCanvasWatermark(
 }
 
 /**
- * Stamps "AED STUDIO | AEDKACRUT" metadata and subtle page footer watermark
+ * Stamps "AED STUDIO CREATIVE" metadata and subtle page footer watermark
  * onto every page of a PDFDocument before saving.
  */
 export async function stampPdfBrandWatermark(pdfDoc: PDFDocument): Promise<void> {
@@ -117,7 +117,7 @@ export async function stampPdfBrandWatermark(pdfDoc: PDFDocument): Promise<void>
 
 /**
  * Creates a standards-compliant ~110-byte ID3v2.3 header embedding
- * "AED STUDIO | AEDKACRUT" into generated MP3 files with near-zero RAM.
+ * "AED STUDIO CREATIVE" into generated MP3 files with near-zero RAM.
  */
 export function createId3v2BrandTag(): Uint8Array {
   const encodeAscii = (str: string): number[] => {

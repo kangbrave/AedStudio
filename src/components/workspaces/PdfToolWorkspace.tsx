@@ -59,9 +59,9 @@ export const PdfToolWorkspace: React.FC<PdfWorkspaceProps> = ({ tool, file, onRe
   const [reorderStr, setReorderStr] = useState<string>('1');
   const [reverseAllPages, setReverseAllPages] = useState<boolean>(Boolean(presets.reverseAllPages));
   const [metaTitle, setMetaTitle] = useState<string>((presets.metaTitle as string) || 'Dokumen Resmi AED Studio');
-  const [metaAuthor, setMetaAuthor] = useState<string>('AED STUDIO | AEDKACRUT');
+  const [metaAuthor, setMetaAuthor] = useState<string>('AED STUDIO CREATIVE');
   const [metaSubject, setMetaSubject] = useState<string>((presets.metaSubject as string) || 'Arsip Dokumen Digital');
-  const [metaKeywords, setMetaKeywords] = useState<string>('dokumen, resmi, pdf, aedkacrut');
+  const [metaKeywords, setMetaKeywords] = useState<string>('dokumen, resmi, pdf, aed studio creative');
 
   // Processing state
   const [procState, setProcState] = useState<ProcessingState>({

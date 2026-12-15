@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
 import { Download, X } from 'lucide-react';
+import { isNativeAndroid } from '../utils/androidBridge';
 
 function isStudioPreviewHost(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isNativeAndroid()) return false;
+  if (window.location.protocol === 'capacitor:' || window.location.protocol === 'file:') {
+    return false;
+  }
   const host = window.location.hostname;
-  return (
-    host.endsWith('.run.app') ||
-    host.endsWith('.googleusercontent.com') ||
-    host === 'localhost' ||
-    host === '127.0.0.1'
-  );
+  if (host.endsWith('.run.app') || host.endsWith('.googleusercontent.com')) {
+    return true;
+  }
+  return Boolean(import.meta.env.DEV) && (host === 'localhost' || host === '127.0.0.1');
 }
 
 export const PreviewNetlifyBanner: React.FC = () => {

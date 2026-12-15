@@ -14,7 +14,7 @@ export function audioBufferToWav(buffer: AudioBuffer): Blob {
   const byteRate = sampleRate * blockAlign;
   const dataSize = numFrames * blockAlign;
 
-  // Standard RIFF LIST/INFO chunk carrying "AED STUDIO | AEDKACRUT"
+  // Standard RIFF LIST/INFO chunk carrying "AED STUDIO CREATIVE"
   const brandStr = BRAND_WATERMARK_TEXT + '\0';
   const paddedBrandLen = brandStr.length + (brandStr.length % 2);
   const listChunkSize = 4 + 8 + paddedBrandLen; // "INFO" + "ISFT" + size + text

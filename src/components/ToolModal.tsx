@@ -100,7 +100,7 @@ export const ToolModal: React.FC<ToolModalProps> = ({
       return;
     }
     if (isGeneratorTool(engineId)) {
-      setFile(new File(['AED STUDIO | AEDKACRUT'], 'template_dokumen.txt', { type: 'text/plain' }));
+      setFile(new File(['AED STUDIO CREATIVE'], 'template_dokumen.txt', { type: 'text/plain' }));
       return;
     }
     setFile((prev) => (prev && isFileCompatibleWithTool(prev, tool) ? prev : null));

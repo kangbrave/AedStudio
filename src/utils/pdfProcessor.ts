@@ -525,7 +525,7 @@ export async function reorderAndDuplicatePdfPages(
 }
 
 /**
- * Edit PDF Metadata Properties (Title, Author, Subject, Keywords) & stamp AED STUDIO | AEDKACRUT
+ * Edit PDF Metadata Properties (Title, Author, Subject, Keywords) & stamp AED STUDIO CREATIVE
  */
 export async function updatePdfMetadataProperties(
   file: File,

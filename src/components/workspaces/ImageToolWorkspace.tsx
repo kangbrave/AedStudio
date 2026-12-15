@@ -84,7 +84,7 @@ export const ImageToolWorkspace: React.FC<ImageWorkspaceProps> = ({ tool, file, 
 
   // Watermark
   const [watermarkText, setWatermarkText] = useState<string>(
-    typeof presets.watermarkText === 'string' ? presets.watermarkText : 'AED STUDIO | AEDKACRUT'
+    typeof presets.watermarkText === 'string' ? presets.watermarkText : 'AED STUDIO CREATIVE'
   );
   const [watermarkPos, setWatermarkPos] = useState<'center' | 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'>(
     (presets.watermarkPos as 'center' | 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left') || 'bottom-right'

@@ -6,6 +6,7 @@ import { BrandLogo } from './BrandLogo';
 interface NavbarProps {
   activeCategory: ToolCategory;
   onSelectCategory: (cat: ToolCategory) => void;
+  onGoHome: () => void;
   onOpenQuickAi: () => void;
   onOpenMenu: () => void;
   theme: 'light' | 'dark';
@@ -15,6 +16,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeCategory,
   onSelectCategory,
+  onGoHome,
   onOpenQuickAi,
   onOpenMenu,
   theme,
@@ -44,8 +46,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <button
-            onClick={() => onSelectCategory('all')}
-            className="flex items-center text-left whitespace-nowrap shrink-0 focus:outline-none cursor-pointer"
+            type="button"
+            onClick={onGoHome}
+            title="Kembali ke Beranda Aed Studio"
+            aria-label="Kembali ke Beranda Aed Studio"
+            className="flex items-center text-left whitespace-nowrap shrink-0 focus:outline-none cursor-pointer hover:opacity-90 transition-opacity"
           >
             <BrandLogo size="sm" />
           </button>

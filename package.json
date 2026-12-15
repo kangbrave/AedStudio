@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "NODE_ENV=production tsx server.ts",
-    "build": "vite build",
-    "build:pages": "VITE_BASE_PATH=${VITE_BASE_PATH:-./} vite build",
-    "build:apk": "DISABLE_PWA=true VITE_BASE_PATH=./ vite build",
+    "build": "vite build && rm -f dist/aed-studio-vercel-deploy.zip",
+    "build:pages": "VITE_BASE_PATH=${VITE_BASE_PATH:-./} vite build && rm -f dist/aed-studio-vercel-deploy.zip",
+    "build:apk": "DISABLE_PWA=true VITE_BASE_PATH=./ vite build && rm -f dist/aed-studio-vercel-deploy.zip",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
