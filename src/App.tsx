@@ -492,7 +492,7 @@ export default function App() {
           {saveToast.state === 'saved' && saveToast.uri && (
             <button
               type="button"
-              onClick={() => void shareSavedFile(saveToast.uri!, saveToast.filename)}
+              onClick={() => void shareSavedFile(saveToast.uri!, saveToast.filename, saveToast.mimeType)}
               className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <Share2 className="w-3 h-3" />

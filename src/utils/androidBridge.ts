@@ -3,7 +3,21 @@ export interface SaveStatusDetail {
   filename: string;
   locationLabel?: string;
   uri?: string;
+  mimeType?: string;
   errorMessage?: string;
+}
+
+interface AedSaverPlugin {
+  saveFile: (options: {
+    filename: string;
+    data: string;
+    mimeType?: string;
+  }) => Promise<{ uri: string; locationLabel: string; filename?: string }>;
+  shareUri?: (options: {
+    uri: string;
+    filename?: string;
+    mimeType?: string;
+  }) => Promise<void>;
 }
 
 interface CapacitorFilesystemPlugin {
@@ -36,7 +50,13 @@ interface CapacitorAppPlugin {
 interface CapacitorGlobal {
   isNativePlatform?: () => boolean;
   getPlatform?: () => string;
+  nativePromise?: <T = unknown>(
+    pluginName: string,
+    methodName: string,
+    options?: Record<string, unknown>
+  ) => Promise<T>;
   Plugins?: {
+    AedSaver?: AedSaverPlugin;
     Filesystem?: CapacitorFilesystemPlugin;
     Share?: CapacitorSharePlugin;
     App?: CapacitorAppPlugin;
@@ -95,20 +115,63 @@ function dispatchSaveStatus(detail: SaveStatusDetail): void {
   window.dispatchEvent(new CustomEvent<SaveStatusDetail>('aed:save-status', { detail }));
 }
 
-export async function shareSavedFile(uri: string, filename: string): Promise<void> {
+export async function shareSavedFile(
+  uri: string,
+  filename: string,
+  mimeType?: string
+): Promise<void> {
   const cap = getCapacitor();
+  if (!uri) return;
+
+  const saverPlugin = cap?.Plugins?.AedSaver;
+  if (saverPlugin?.shareUri) {
+    try {
+      await saverPlugin.shareUri({ uri, filename, mimeType: mimeType || '' });
+      return;
+    } catch {
+      // Fallback to Share plugin or nativePromise
+    }
+  } else if (cap?.nativePromise) {
+    try {
+      await cap.nativePromise('AedSaver', 'shareUri', {
+        uri,
+        filename,
+        mimeType: mimeType || '',
+      });
+      return;
+    } catch {
+      // Fallback to Share plugin
+    }
+  }
+
   const sharePlugin = cap?.Plugins?.Share;
-  if (!sharePlugin || !uri) return;
-  await sharePlugin.share({
-    title: filename,
-    text: `Hasil produksi ${filename} dari Aed Studio Creative`,
-    url: uri,
-    dialogTitle: 'Simpan atau Bagikan File',
-  });
+  if (sharePlugin) {
+    await sharePlugin.share({
+      title: filename,
+      text: `Hasil produksi ${filename} dari AED STUDIO CREATIVE`,
+      url: uri,
+      dialogTitle: 'Simpan atau Bagikan File',
+    });
+  }
+}
+
+async function writeViaFilesystem(
+  fsPlugin: CapacitorFilesystemPlugin | undefined,
+  cap: CapacitorGlobal | undefined,
+  options: { path: string; data: string; directory: string; recursive: boolean }
+): Promise<{ uri: string }> {
+  if (fsPlugin?.writeFile) {
+    return fsPlugin.writeFile(options);
+  }
+  if (cap?.nativePromise) {
+    return cap.nativePromise<{ uri: string }>('Filesystem', 'writeFile', options);
+  }
+  throw new Error('Plugin penyimpanan perangkat belum siap.');
 }
 
 export async function saveUrlOnAndroid(href: string, rawFilename: string): Promise<void> {
   const cap = getCapacitor();
+  const saverPlugin = cap?.Plugins?.AedSaver;
   const fsPlugin = cap?.Plugins?.Filesystem;
   const sharePlugin = cap?.Plugins?.Share;
   const safeName = sanitizeFilename(rawFilename);
@@ -118,16 +181,49 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
   try {
     const response = await fetch(href);
     const blob = await response.blob();
+    const mimeType = blob.type || '';
     const base64Data = await blobToBase64(blob);
 
-    if (!fsPlugin) {
+    // 1. Primary path: Native AedSaver (Android MediaStore -> Pictures/Movies/Music/Download/AedStudio)
+    const callNativeSaver = async () => {
+      if (saverPlugin?.saveFile) {
+        return saverPlugin.saveFile({ filename: safeName, data: base64Data, mimeType });
+      }
+      if (cap?.nativePromise) {
+        return cap.nativePromise<{ uri: string; locationLabel: string; filename?: string }>(
+          'AedSaver',
+          'saveFile',
+          { filename: safeName, data: base64Data, mimeType }
+        );
+      }
+      return null;
+    };
+
+    try {
+      const nativeRes = await callNativeSaver();
+      if (nativeRes?.uri) {
+        dispatchSaveStatus({
+          state: 'saved',
+          filename: nativeRes.filename || safeName,
+          locationLabel: nativeRes.locationLabel || `Download/AedStudio/${safeName}`,
+          uri: nativeRes.uri,
+          mimeType,
+        });
+        return;
+      }
+    } catch {
+      // Fall through to Capacitor Filesystem fallback
+    }
+
+    // 2. Fallback path: Capacitor Filesystem plugin
+    if (!fsPlugin && !cap?.nativePromise) {
       throw new Error('Plugin penyimpanan perangkat belum siap.');
     }
 
     try {
-      await fsPlugin.requestPermissions?.();
+      await fsPlugin?.requestPermissions?.();
     } catch {
-      // Scoped storage on Android 10+ allows writing to Documents without legacy permission
+      // Android 10+ scoped storage does not require legacy external write permission
     }
 
     let finalName = safeName;
@@ -135,7 +231,7 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
     let locationLabel = `Dokumen/AedStudio/${finalName}`;
 
     try {
-      const res = await fsPlugin.writeFile({
+      const res = await writeViaFilesystem(fsPlugin, cap, {
         path: `AedStudio/${finalName}`,
         data: base64Data,
         directory: 'DOCUMENTS',
@@ -146,7 +242,7 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
       try {
         finalName = appendUniqueSuffix(safeName);
         locationLabel = `Dokumen/AedStudio/${finalName}`;
-        const resRetry = await fsPlugin.writeFile({
+        const resRetry = await writeViaFilesystem(fsPlugin, cap, {
           path: `AedStudio/${finalName}`,
           data: base64Data,
           directory: 'DOCUMENTS',
@@ -156,7 +252,7 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
       } catch {
         try {
           locationLabel = `Penyimpanan Aplikasi/AedStudio/${safeName}`;
-          const resExt = await fsPlugin.writeFile({
+          const resExt = await writeViaFilesystem(fsPlugin, cap, {
             path: `AedStudio/${safeName}`,
             data: base64Data,
             directory: 'EXTERNAL',
@@ -165,7 +261,7 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
           savedUri = resExt.uri;
         } catch {
           locationLabel = `Cache Sementara (${safeName})`;
-          const resCache = await fsPlugin.writeFile({
+          const resCache = await writeViaFilesystem(fsPlugin, cap, {
             path: safeName,
             data: base64Data,
             directory: 'CACHE',
@@ -188,6 +284,7 @@ export async function saveUrlOnAndroid(href: string, rawFilename: string): Promi
       filename: finalName,
       locationLabel,
       uri: savedUri,
+      mimeType,
     });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Gagal menyimpan berkas di perangkat.';
@@ -266,7 +363,11 @@ export function registerAndroidBackButton(onBack: () => void): () => void {
 export function exitAndroidApp(): void {
   const cap = getCapacitor();
   try {
-    void cap?.Plugins?.App?.exitApp?.();
+    if (cap?.Plugins?.App?.exitApp) {
+      void cap.Plugins.App.exitApp();
+      return;
+    }
+    void cap?.nativePromise?.('App', 'exitApp');
   } catch {
     // Safe fallback
   }
