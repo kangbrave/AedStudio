@@ -2,7 +2,6 @@
   "appId": "com.aedstudio.creative",
   "appName": "Aed Studio",
   "webDir": "dist",
-  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https",
     "cleartext": true
